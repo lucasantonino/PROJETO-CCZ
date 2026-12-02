@@ -22,10 +22,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 116px; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 116px; }
 body {
   width: min(100%, var(--page-width));
   margin: 0 auto;
+  overflow-x: clip;
   color: var(--navy);
   background: var(--paper);
   font-family: var(--font);
@@ -80,13 +81,14 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
 .hero-copy .eyebrow { margin-bottom: 17px; }
 .hero h1 { margin: 0 0 18px; font-size: clamp(46px, 3.35vw, 61px); line-height: 1.18; letter-spacing: -.9px; font-weight: 800; }
 .hero h1 span { color: var(--teal); }
-.hero-lede { margin: 0 0 22px; color: var(--body); font-size: 21px; line-height: 1.65; }
-.provisional-note { margin: 0 0 29px; color: var(--muted); font-size: 13px; }
+.hero-lede { margin: 0 0 28px; color: var(--body); font-size: 18px; line-height: 1.58; }
 .hero-actions { display: flex; max-width: 570px; flex-wrap: wrap; gap: 12px 16px; }
-.hero-art { width: 100%; height: 100%; min-height: 680px; overflow: hidden; }
+.hero-art { position: relative; width: 100%; height: 100%; min-height: 680px; overflow: hidden; }
 .hero-art picture { display: block; width: 100%; height: 100%; }
 .hero-art img { width: 100%; height: 100%; object-fit: fill; }
-.hero-mobile-caption { display: none; }
+.hero-caption { position: absolute; z-index: 2; top: 63.5%; left: 27%; display: flex; width: 59%; height: 28%; flex-direction: column; align-items: center; justify-content: center; padding: 8px 18px; color: #087e78; text-align: center; }
+.hero-caption h2 { margin: 0 0 8px; color: #087e78; font-size: clamp(18px, 1.55vw, 25px); font-weight: 800; line-height: 1.2; }
+.hero-caption p { max-width: 500px; margin: 0; color: #087e78; font-size: clamp(12.5px, 1.02vw, 16px); font-weight: 600; line-height: 1.4; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); border: 0; }
 
 /* Quem somos */
@@ -96,7 +98,8 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
 .about-copy { position: relative; z-index: 1; padding-top: 6px; }
 .about-copy .eyebrow { margin-bottom: 15px; }
 .about-copy h2 { margin-bottom: 18px; font-size: clamp(30px, 2.35vw, 43px); }
-.section-lede { margin: 0 0 46px; color: var(--body); font-size: 18px; line-height: 1.45; }
+.section-lede { margin: 0 0 14px; color: var(--body); font-size: 17px; line-height: 1.5; }
+.section-lede:last-of-type { margin-bottom: 34px; }
 .about-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .about-card { min-height: 224px; padding: 28px 30px 24px; border-radius: 28px; }
 .about-card h3 { margin-bottom: 14px; font-size: 16px; font-weight: 800; }
@@ -116,7 +119,7 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
 .section-heading.centered { position: relative; z-index: 1; text-align: center; }
 .section-heading.centered .eyebrow { margin-bottom: 16px; }
 .section-heading.centered h2 { margin-bottom: 6px; }
-.section-heading.centered > p:last-child { margin-bottom: 0; color: #819497; font-size: 15px; }
+.section-heading.centered > p:last-child { max-width: 740px; margin-inline: auto; margin-bottom: 0; color: #819497; font-size: 15px; }
 .service-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: 61px; }
 .service-card { display: flex; min-height: 407px; flex-direction: column; align-items: center; padding: 39px 24px 27px; border: 1px solid var(--line); border-radius: 29px; background: #fff; text-align: center; }
 .service-icon { display: grid; width: 110px; height: 110px; flex: 0 0 110px; place-items: center; margin-bottom: 21px; border-radius: 50%; }
@@ -143,7 +146,8 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
 .adoption-copy { max-width: 740px; padding-block: 18px; }
 .eyebrow-light { color: #b5e9df; }
 .adoption-copy h2 { margin-bottom: 21px; color: white; font-size: clamp(33px, 2.6vw, 45px); line-height: 1.3; }
-.adoption-copy > p:not(.eyebrow) { margin-bottom: 29px; color: #fff; font-size: 18px; line-height: 1.4; }
+.adoption-copy > p:not(.eyebrow) { margin-bottom: 14px; color: #fff; font-size: 18px; line-height: 1.45; }
+.adoption-copy > p:last-of-type { margin-bottom: 29px; }
 .adoption-photo { width: 100%; height: auto; border-radius: 31px; }
 .button-white { min-width: 286px; }
 .rainbow-decor { top: -53px; right: 7%; z-index: 2; width: 440px; stroke: var(--purple-deep); stroke-width: 6; stroke-linecap: round; }
@@ -152,26 +156,29 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
 .adoption-steps > h3 { margin: 0 0 13px; color: #07877f; font-size: 44px; font-weight: 800; }
 .steps-intro { max-width: 740px; margin: 0 auto 49px; color: #087974; font-size: 18px; line-height: 1.4; }
 .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; text-align: left; }
-.steps-grid li { display: flex; align-items: center; gap: 23px; }
+.steps-grid li { display: flex; align-items: flex-start; gap: 23px; }
 .step-number { display: grid; width: 89px; height: 89px; flex: 0 0 89px; place-items: center; border-radius: 50%; color: #fff; font-size: 26px; font-weight: 800; }
 .step-teal { background: var(--teal); }
 .step-orange { background: #b85825; }
 .step-blue { background: #277bb1; }
 .step-purple { background: #7043ba; }
-.steps-grid h4 { margin: 0 0 12px; color: #15383d; font-size: 16px; font-weight: 800; }
-.steps-grid a { color: #bc9112; font-size: 13px; text-decoration: none; }
+.steps-grid h4 { margin: 0 0 6px; color: #15383d; font-size: 16px; font-weight: 800; }
+.step-desc { margin: 0 0 8px; color: #164f4c; font-size: 14px; line-height: 1.42; }
+.steps-grid a { color: #076e69; font-size: 13px; font-weight: 800; text-decoration: none; }
+.steps-grid a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Prevenção */
 .prevention { position: relative; overflow: hidden; padding: 58px 0 65px; background: #f8faf7; }
 .prevention-inner { position: relative; }
 .disease-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 35px; margin-top: 44px; }
-.disease-card { display: flex; min-height: 277px; align-items: flex-start; gap: 20px; padding: 40px 30px; border: 1px solid var(--line); border-radius: 29px; background: white; }
+.disease-card { display: flex; min-height: 277px; flex-direction: column; align-items: flex-start; gap: 16px; padding: 30px 26px; border: 1px solid var(--line); border-radius: 29px; background: white; }
+.disease-card > div { display: flex; flex: 1; flex-direction: column; }
 .disease-icon { display: grid; width: 76px; height: 76px; flex: 0 0 76px; place-items: center; border-radius: 50%; }
 .disease-icon svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-.disease-card h3 { margin: 15px 0 47px; font-size: 21px; white-space: nowrap; }
-.disease-card p { margin: 0 0 17px; color: #6e8588; font-size: 15px; font-weight: 700; }
-.disease-card a { color: #8a9b9e; font-size: 13px; text-decoration: none; }
-.disease-card a:hover { color: var(--teal); text-decoration: underline; }
+.disease-card h3 { margin: 0 0 10px; font-size: 21px; white-space: normal; }
+.disease-card p { margin: 0 0 16px; color: #6e8588; font-size: 14px; font-weight: 400; line-height: 1.48; }
+.disease-card a { margin-top: auto; color: var(--teal); font-size: 14px; font-weight: 800; text-decoration: none; }
+.disease-card a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
 .vaccine-callout { display: flex; min-height: 237px; align-items: center; gap: 42px; margin: 37px auto 0; padding: 42px 50px 42px 41px; border-radius: 37px; background: #fff0c9; }
 .calendar-icon { display: grid; width: 106px; height: 106px; flex: 0 0 106px; place-items: center; border-radius: 50%; background: white; }
 .calendar-icon svg { width: 59px; height: 59px; fill: var(--teal); stroke: var(--teal); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -197,7 +204,7 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
 .all-news { display: flex; width: 250px; min-height: 56px; margin: 37px auto 0; }
 
 /* Rodapé */
-.site-footer { position: relative; padding: 60px 0 26px; color: white; background: var(--teal-deep); }
+.site-footer { position: relative; padding: 60px 0 84px; color: white; background: var(--teal-deep); }
 .footer-inner { display: grid; grid-template-columns: 1.42fr 1fr .62fr; gap: 62px; align-items: start; }
 .footer-brand { display: flex; width: fit-content; align-items: center; gap: 13px; margin-bottom: 60px; color: white; text-decoration: none; }
 .footer-brand img { display: block; width: 350px; max-width: 100%; height: auto; }
@@ -236,9 +243,9 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
   .service-card { padding-inline: 17px; }
   .service-card h3 { font-size: 18px; }
   .disease-grid { gap: 18px; }
-  .disease-card { gap: 13px; padding-inline: 22px; }
+  .disease-card { gap: 13px; padding: 24px 20px; }
   .disease-icon { width: 62px; height: 62px; flex-basis: 62px; }
-  .disease-card h3 { font-size: 18px; }
+  .disease-card h3 { font-size: 19px; }
 }
 
 @media (max-width: 1050px) {
@@ -261,11 +268,14 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
   .hero-copy { padding-left: 5%; }
   .hero-art { min-height: 590px; }
   .hero h1 { font-size: clamp(39px, 5vw, 52px); }
-  .hero-lede { font-size: 18px; }
+  .hero-lede { font-size: 16px; }
+  .hero-caption { left: 25%; width: 63%; padding: 6px 12px; }
+  .hero-caption h2 { font-size: clamp(16px, 2vw, 20px); }
+  .hero-caption p { font-size: clamp(11.5px, 1.35vw, 14px); }
   .hero-actions .button { min-height: 48px; padding-inline: 20px; font-size: 14px; }
   .about { min-height: initial; gap: 42px; padding-block: 56px; }
-  .about-cards { gap: 10px; }
-  .about-card { min-height: 205px; padding: 22px 18px; }
+  .about-cards { grid-template-columns: 1fr; gap: 12px; }
+  .about-card { min-height: 0; padding: 20px 22px; }
   .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .service-card { min-height: 360px; }
   .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 27px; }
@@ -284,21 +294,22 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
   .hero { display: flex; flex-direction: column; min-height: 0; }
   .hero-copy { width: 100%; max-width: 680px; align-self: auto; padding: 51px 5% 30px; }
   .hero h1 { font-size: clamp(39px, 10vw, 54px); }
-  .hero-lede { font-size: 18px; }
+  .hero-lede { font-size: 16px; }
   .hero-art { width: 100%; min-height: 0; height: auto; overflow: visible; background: #dff3ec; }
   .hero-art picture { width: 100%; height: auto; }
   .hero-art img { width: 100%; height: auto; object-fit: initial; }
-  .hero-mobile-caption { display: block; position: relative; z-index: 1; width: 92%; margin: -36px auto 28px; padding: 24px 23px 25px; border-radius: 42% 22% 38% 24% / 12% 20% 14% 21%; color: #087e78; background: var(--yellow); text-align: center; }
-  .hero-mobile-caption h2 { margin: 0 0 9px; color: #087e78; font-size: 21px; }
-  .hero-mobile-caption p { margin: 0; color: #087e78; font-size: 13px; line-height: 1.4; }
+  .hero-caption { position: relative; top: auto; left: auto; display: block; width: 92%; height: auto; margin: -36px auto 28px; padding: 24px 23px 25px; border-radius: 42% 22% 38% 24% / 12% 20% 14% 21%; color: #087e78; background: var(--yellow); text-align: center; }
+  .hero-caption h2 { margin: 0 0 9px; color: #087e78; font-size: 21px; }
+  .hero-caption p { max-width: none; margin: 0; color: #087e78; font-size: 13px; line-height: 1.4; }
   .about { grid-template-columns: 1fr; gap: 35px; padding-block: 40px 50px; }
   .about-photo { border-radius: 24px; }
   .about-copy h2 { font-size: 32px; }
-  .section-lede { margin-bottom: 25px; font-size: 16px; }
-  .about-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .about-card { min-height: 0; padding: 18px 13px; border-radius: 20px; }
-  .about-card h3 { font-size: 14px; }
-  .about-card p { font-size: 12px; }
+  .section-lede { margin-bottom: 12px; font-size: 15.5px; }
+  .section-lede:last-of-type { margin-bottom: 24px; }
+  .about-cards { grid-template-columns: 1fr; gap: 12px; }
+  .about-card { min-height: 0; padding: 20px 18px; border-radius: 20px; }
+  .about-card h3 { font-size: 15px; }
+  .about-card p { font-size: 13.5px; }
   .decor-paw-about { right: -27px; top: auto; bottom: -23px; width: 70px; }
   .services { padding-block: 48px 55px; }
   .services-inner .section-heading h2 { font-size: 32px; }
@@ -314,6 +325,7 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
   .adoption-feature { grid-template-columns: 1fr; gap: 24px; padding: 29px 23px 23px; border-radius: 28px; }
   .adoption-copy h2 { font-size: 32px; }
   .adoption-copy > p:not(.eyebrow) { font-size: 16px; }
+  .adoption-copy > p:last-of-type { margin-bottom: 24px; }
   .adoption-photo { border-radius: 22px; }
   .rainbow-decor { top: -18px; right: -10%; width: 220px; stroke-width: 8; }
   .adoption-steps { padding-top: 37px; }
@@ -323,6 +335,7 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
   .steps-grid li { align-items: flex-start; gap: 12px; }
   .step-number { width: 54px; height: 54px; flex-basis: 54px; font-size: 19px; }
   .steps-grid h4 { font-size: 14px; }
+  .step-desc { font-size: 13px; }
   .steps-grid a { font-size: 12px; }
   .prevention { padding-block: 45px 48px; }
   .section-heading.centered h2 { font-size: 32px; }
@@ -332,8 +345,8 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
   .disease-icon { width: 56px; height: 56px; flex-basis: 56px; }
   .disease-icon svg { width: 36px; height: 36px; }
   .disease-card h3 { margin: 0 0 8px; font-size: 17px; white-space: normal; }
-  .disease-card p { margin-bottom: 6px; font-size: 13px; }
-  .disease-card a { font-size: 11px; }
+  .disease-card p { margin-bottom: 10px; font-size: 13px; }
+  .disease-card a { font-size: 12px; }
   .vaccine-callout { min-height: 0; flex-wrap: wrap; gap: 14px 18px; margin-top: 22px; padding: 24px; border-radius: 27px; }
   .calendar-icon { width: 66px; height: 66px; flex-basis: 66px; }
   .calendar-icon svg { width: 39px; height: 39px; }
@@ -375,6 +388,8 @@ h2 { font-size: clamp(30px, 2.5vw, 43px); font-weight: 800; letter-spacing: -.5p
   .service-card { min-height: 0; }
   .service-card h3 { min-height: 0; }
   .steps-grid { grid-template-columns: 1fr; }
+  .disease-grid { grid-template-columns: 1fr; }
+  .disease-card { min-height: 0; }
   .news-grid { grid-template-columns: 1fr; }
   .news-card { min-height: 0; }
   .footer-brand strong { font-size: 34px; }
